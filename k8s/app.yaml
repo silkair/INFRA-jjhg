@@ -6,6 +6,15 @@ metadata:
   namespace: jjhg
 spec:
   # replicas는 두지 않는다. 파드 수는 HPA(hpa.yaml)가 2~4개 사이에서 정한다
+  # 롤링 업데이트: 새 파드가 Ready가 되기 전에는 기존 파드를 내리지 않는다(maxUnavailable 0).
+  # 기본값 25%는 파드 수에 따라 바뀐다. 4개면 1개를 먼저 내려서, 새 버전이 안 뜨는 배포 때 정상 파드가 줄었다(M6-1)
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  # 3분 동안 진행이 없으면 실패로 표시한다(기본 10분). 배포 멈춤 알림(alerts-jjhg.yaml)이 이 상태를 본다
+  progressDeadlineSeconds: 180
   selector:
     matchLabels:
       app: jjhg-api
