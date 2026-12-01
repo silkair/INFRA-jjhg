@@ -20,6 +20,13 @@ spec:
           expr: sum(rate(http_server_requests_seconds_count{namespace="jjhg", uri!~"/actuator.*", status=~"5.."}[5m])) or vector(0)
         - record: jjhg:error_ratio:rate5m
           expr: jjhg:errors:rate5m / jjhg:requests:rate5m
+        # 2분 창: 빠른 알림용(M6-1b). 1분 창은 수집 간격 30초에서 샘플이 2개뿐이라 값이 튄다(A1 7절)
+        - record: jjhg:requests:rate2m
+          expr: sum(rate(http_server_requests_seconds_count{namespace="jjhg", uri!~"/actuator.*"}[2m]))
+        - record: jjhg:errors:rate2m
+          expr: sum(rate(http_server_requests_seconds_count{namespace="jjhg", uri!~"/actuator.*", status=~"5.."}[2m])) or vector(0)
+        - record: jjhg:error_ratio:rate2m
+          expr: jjhg:errors:rate2m / jjhg:requests:rate2m
         - record: jjhg:latency_p95:rate5m
           expr: histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{namespace="jjhg", uri!~"/actuator.*"}[5m])))
         # SLO 7일 성공률과 남은 오류 예산 (1 = 예산 그대로, 0 = 다 씀, 음수 = 초과)
@@ -53,6 +60,28 @@ spec:
             severity: warning
           annotations:
             summary: '진짜할게 API 5xx 비율 {{ $value | humanizePercentage }} (기준 5%)'
+
+        # 빠른 오류율 알림(M6-1b). 위 규칙은 감지까지 약 7분 걸렸다(M6-1: 기준 초과까지 약 1분 50초 + 5분 지속).
+        # 크고 갑작스러운 장애를 몇 분 안에 잡으려고 2분 평균 10% 초과가 1분 지속되면 울린다.
+        # 기준 근거: A1·B1·M6-1 측정 중 장애를 넣지 않은 구간의 5xx 비율은 0%였다.
+        # 초당 1요청 미만에서는 몇 건 오류로도 비율이 크게 흔들리므로 보지 않는다
+        - alert: JjhgApiErrorSpike
+          expr: jjhg:error_ratio:rate2m > 0.10 and jjhg:requests:rate2m > 1
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: '진짜할게 API 5xx 급증 {{ $value | humanizePercentage }} (2분 평균, 기준 10%)'
+
+        # 배포가 멈춤(M6-1b). Deployment가 progressDeadlineSeconds(app.yaml, 180초) 동안 진행이 없으면
+        # Progressing=False가 된다. 기본 규칙 KubeDeploymentRolloutStuck은 15분 지속 조건이라 늦다(M6-1)
+        - alert: JjhgApiRolloutStuck
+          expr: kube_deployment_status_condition{namespace="jjhg", deployment="jjhg-api", condition="Progressing", status="false"} == 1
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: '진짜할게 API 배포가 진행되지 않음 (새 파드가 준비되지 않음)'
 
         # p95 응답 시간 500ms 초과가 5분 지속. 같은 이유로 최소 요청 수 조건을 둔다
         - alert: JjhgApiHighLatency
