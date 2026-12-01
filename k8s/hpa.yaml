@@ -26,8 +26,9 @@ spec:
           averageUtilization: 70
   behavior:
     scaleUp:
-      # 늘릴 때는 기다리지 않는다. 15초마다 최대 2개씩
-      stabilizationWindowSeconds: 0
+      # 60초 동안의 추천값 중 가장 작은 값으로 늘린다. 부하 시작·새 파드 JIT 때문에 1분 안팎 튀는 CPU에
+      # 바로 반응해 과하게 늘리지 않게 한다(M6-1에서 초당 100요청인데 4개로 늘어남). 그만큼 진짜 급증에는 최대 60초 늦다
+      stabilizationWindowSeconds: 60
       policies:
         - type: Pods
           value: 2
