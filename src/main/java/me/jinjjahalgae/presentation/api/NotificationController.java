@@ -54,10 +54,6 @@ public class NotificationController implements NotificationControllerDocs {
     public CommonResponse<Long> countUnreadNotificationByUserId(
             @AuthenticationPrincipal CustomJwtPrincipal principal
     ) {
-        // M6-1 시나리오 2: 일부러 넣은 장애. 기동·상태 검사는 통과하지만 이 API만 500을 낸다. 측정 후 revert
-        if (principal != null) {
-            throw new IllegalStateException("M6-1 장애 주입: 안 읽은 알림 수 조회 실패");
-        }
         return CommonResponse.success(countUnreadNotificationByUserId.execute(principal.getUserId()));
     }
 
