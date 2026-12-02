@@ -36,7 +36,7 @@
 - 부하 시작 직후 약 1분간 기존 파드의 CPU가 0.6코어(요청값의 120%, 안정 시의 3배)로 튀었다. HPA는 늘릴 때 기다리지 않게(안정화 0초) 설정돼 있어 바로 4개로 늘렸다
 - 파드가 4개면 롤링의 `maxUnavailable` 25%가 1개가 된다. 그래서 롤링이 시작하자마자 정상 파드 1개를 내렸다. 파드가 2개였다면 0개였다
 - 롤아웃이 멈춘 동안 부하가 낮아 HPA가 4→3→2로 줄였는데, Deployment는 **고장 난 새 파드를 남기고 정상인 기존 파드를 지웠다.** Prometheus의 HPA 목표값·Deployment replicas 변화 시각이 파드 종료 시각과 일치했다
-- ArgoCD는 되돌릴 때까지(약 9분 30초) Progressing이었다. Deployment는 10분간 진행이 없어야 실패(Degraded)로 표시되므로, 이번 측정에서는 Degraded가 될 수 없었다. HPA가 파드 수를 바꿀 때 이 10분 기한이 다시 시작되는지는 확인하지 않았다
+- ArgoCD는 되돌릴 때까지(약 9분 30초) Progressing이었다. Deployment는 10분간 진행이 없어야 실패(Degraded)로 표시되므로, 이번 측정에서는 Degraded가 될 수 없었다. HPA가 파드 수를 바꾸면 이 기한이 다시 시작된다(M6-1b 추가 관찰에서 확인)
 - Discord 알림도 없었다. kube-prometheus-stack 기본 규칙("롤아웃 멈춤"·"레플리카 불일치")은 15분 지속 조건으로 알고 있어 10분 안에 되돌린 이번 측정에서는 울릴 수 없었다(규칙 정의는 클러스터에서 확인 필요). "알림이 오지 않았다"가 아니라 "이 규칙으로는 15분 전에 알 수 없다"가 결과다
 
 근거: [k6](evidence/M6-1-badimage.html), `evidence/M6-1-pods.txt` · `M6-1-argo.txt`, `evidence/M6-1-hpa-desired.png` · `M6-1-deploy-replicas.png` · `M6-1-pod-cpu.png`
@@ -101,6 +101,8 @@
 5. **되돌리기의 빠른 길은 이미지 태그 커밋만 revert하는 것**이다. 코드 revert는 빌드를 거치므로 그다음에 한다
 
 ## 개선 후보
+
+아래 표의 1~4행을 적용하고 다시 잰 결과는 [M6-1b](M6-1b-improve.md)에 있다.
 
 | 개선 | 해결하는 것 |
 |---|---|
