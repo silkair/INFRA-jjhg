@@ -31,6 +31,8 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
 import me.jinjjahalgae.domain.participation.repository.ParticipationRepository;
 import me.jinjjahalgae.global.util.UtcDateTimeUtil;
+import java.time.temporal.ChronoUnit;
+import me.jinjjahalgae.domain.proof.repository.ProofRepository;
 
 @ExtendWith(MockitoExtension.class)
 class GetContractDetailUseCaseTest {
@@ -43,6 +45,9 @@ class GetContractDetailUseCaseTest {
 
     @Mock
     private ParticipationRepository participationRepository;
+
+    @Mock
+    private ProofRepository proofRepository;
 
     @InjectMocks
     private GetContractDetailUseCaseImpl contractDetailUseCase;
@@ -86,8 +91,8 @@ class GetContractDetailUseCaseTest {
         // 계약 생성
         contractWithParticipants = Contract.builder()
                 .user(contractor)
-                .startDate(UtcDateTimeUtil.nowAsLocalDateTime())
-                .endDate(UtcDateTimeUtil.nowAsLocalDateTime().plusDays(30))
+                .startDate(UtcDateTimeUtil.now())
+                .endDate(UtcDateTimeUtil.now().plus(30, ChronoUnit.DAYS))
                 .title("운동하기")
                 .goal("매일 30분 운동")
                 .penalty("치킨 못 먹기")
@@ -141,7 +146,8 @@ class GetContractDetailUseCaseTest {
                         new ParticipantSimpleResponse(
                                 4L, "감독자3", Role.SUPERVISOR, true
                         )
-                )
+                ),
+                false
         );
     }
 
@@ -153,7 +159,7 @@ class GetContractDetailUseCaseTest {
                 .willReturn(Optional.of(contractWithParticipants));
         given(participationRepository.existsByContractIdAndUserIdAndValidIsTrue(contractId, userId))
                 .willReturn(true);
-        given(contractMapper.toDetailResponse(contractWithParticipants))
+        given(contractMapper.toDetailResponse(contractWithParticipants, false))
                 .willReturn(expectedResponse);
 
         // When
@@ -197,7 +203,7 @@ class GetContractDetailUseCaseTest {
 
         verify(contractRepository).findById(contractId);
         verify(participationRepository).existsByContractIdAndUserIdAndValidIsTrue(contractId, userId);
-        verify(contractMapper).toDetailResponse(contractWithParticipants);
+        verify(contractMapper).toDetailResponse(contractWithParticipants, false);
     }
 
     @Test
@@ -241,14 +247,15 @@ class GetContractDetailUseCaseTest {
                         new ParticipantSimpleResponse(
                                 3L, "감독자2", Role.SUPERVISOR, true
                         )
-                )
+                ),
+                false
         );
 
         given(contractRepository.findById(contractId))
                 .willReturn(Optional.of(contractWithParticipants));
         given(participationRepository.existsByContractIdAndUserIdAndValidIsTrue(contractId, userId))
                 .willReturn(true);
-        given(contractMapper.toDetailResponse(contractWithParticipants))
+        given(contractMapper.toDetailResponse(contractWithParticipants, false))
                 .willReturn(responseWithValidParticipantsOnly);
 
         // When
@@ -263,7 +270,7 @@ class GetContractDetailUseCaseTest {
 
         verify(contractRepository).findById(contractId);
         verify(participationRepository).existsByContractIdAndUserIdAndValidIsTrue(contractId, userId);
-        verify(contractMapper).toDetailResponse(contractWithParticipants);
+        verify(contractMapper).toDetailResponse(contractWithParticipants, false);
     }
 
     @Test
@@ -275,7 +282,7 @@ class GetContractDetailUseCaseTest {
                 .willReturn(Optional.of(contractWithParticipants));
         given(participationRepository.existsByContractIdAndUserIdAndValidIsTrue(contractId, supervisorId))
                 .willReturn(true);
-        given(contractMapper.toDetailResponse(contractWithParticipants))
+        given(contractMapper.toDetailResponse(contractWithParticipants, false))
                 .willReturn(expectedResponse);
 
         // When
@@ -287,7 +294,7 @@ class GetContractDetailUseCaseTest {
 
         verify(contractRepository).findById(contractId);
         verify(participationRepository).existsByContractIdAndUserIdAndValidIsTrue(contractId, supervisorId);
-        verify(contractMapper).toDetailResponse(contractWithParticipants);
+        verify(contractMapper).toDetailResponse(contractWithParticipants, false);
     }
 
     @Test

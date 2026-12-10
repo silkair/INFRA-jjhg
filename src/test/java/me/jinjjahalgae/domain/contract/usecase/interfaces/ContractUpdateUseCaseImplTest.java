@@ -92,8 +92,8 @@ class UpdateContractUseCaseTest {
         // 계약 생성
         contract = Contract.builder()
                 .user(contractor)
-                .startDate(Instant.from(LocalDateTime.now().plusDays(1)))
-                .endDate(Instant.from(LocalDateTime.now().plusDays(31)))
+                .startDate(LocalDateTime.now().plusDays(1).toInstant(ZoneOffset.UTC))
+                .endDate(LocalDateTime.now().plusDays(31).toInstant(ZoneOffset.UTC))
                 .title("운동하기")
                 .goal("매일 30분 운동")
                 .penalty("치킨 못 먹기")

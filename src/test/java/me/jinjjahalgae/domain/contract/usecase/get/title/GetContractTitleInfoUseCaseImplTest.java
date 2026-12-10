@@ -18,6 +18,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.time.temporal.ChronoUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -55,8 +56,8 @@ class ContractTitleInfoUseCaseTest {
                 .penalty("치킨 못 먹기")
                 .reward("치킨 먹기")
                 .totalProof(21)
-                .startDate(UtcDateTimeUtil.nowAsLocalDateTime())
-                .endDate(UtcDateTimeUtil.nowAsLocalDateTime().plusDays(30))
+                .startDate(UtcDateTimeUtil.now())
+                .endDate(UtcDateTimeUtil.now().plus(30, ChronoUnit.DAYS))
                 .type(ContractType.BASIC)
                 .oneOff(false)
                 .build();

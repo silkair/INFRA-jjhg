@@ -16,6 +16,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.time.LocalDateTime;
 import java.util.Optional;
+import java.time.temporal.ChronoUnit;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
@@ -113,8 +114,8 @@ class WithdrawContractUseCaseImplTest {
     private Contract createContract(Long contractId, User user,ContractStatus status) {
         Contract contract = Contract.builder()
                 .user(user)
-                .startDate(UtcDateTimeUtil.nowAsLocalDateTime())
-                .endDate(UtcDateTimeUtil.nowAsLocalDateTime().plusDays(30))
+                .startDate(UtcDateTimeUtil.now())
+                .endDate(UtcDateTimeUtil.now().plus(30, ChronoUnit.DAYS))
                 .title("테스트 계약")
                 .goal("목표")
                 .penalty("벌칙")

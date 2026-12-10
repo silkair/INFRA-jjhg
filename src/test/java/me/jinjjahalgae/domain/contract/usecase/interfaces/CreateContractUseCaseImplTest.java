@@ -71,8 +71,8 @@ class CreateContractUseCaseImplTest {
 
         Contract fakeContract = Contract.builder()
                 .user(fakeUser)
-                .startDate(LocalDateTime.of(2025, 1, 1, 0, 0, 0))
-                .endDate(LocalDateTime.of(2025, 1, 31, 23, 59, 59))
+                .startDate(LocalDateTime.of(2025, 1, 1, 0, 0, 0).toInstant(ZoneOffset.UTC))
+                .endDate(LocalDateTime.of(2025, 1, 31, 23, 59, 59).toInstant(ZoneOffset.UTC))
                 .title("매일 운동하기")
                 .goal("매일 30분 이상 운동하기")
                 .penalty("치킨 못 먹기")

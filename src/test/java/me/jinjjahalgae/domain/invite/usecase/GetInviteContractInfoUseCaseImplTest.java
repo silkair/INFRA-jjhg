@@ -7,6 +7,7 @@ import me.jinjjahalgae.domain.invite.usecase.get.contract.GetInviteContractInfoU
 import me.jinjjahalgae.domain.invite.util.InviteTestUtil;
 import me.jinjjahalgae.domain.participation.entity.Participation;
 import me.jinjjahalgae.domain.participation.enums.Role;
+import me.jinjjahalgae.domain.participation.repository.ParticipationRepository;
 import me.jinjjahalgae.domain.user.User;
 import me.jinjjahalgae.global.exception.AppException;
 import org.junit.jupiter.api.BeforeEach;
@@ -31,6 +32,8 @@ class GetInviteContractInfoUseCaseImplTest {
     @Mock
     private ContractRepository contractRepository;
     @Mock
+    private ParticipationRepository participationRepository;
+    @Mock
     private RedisTemplate<String, Object> redisTemplate;
     @Mock
     private ValueOperations<String, Object> valueOperations;
@@ -38,7 +41,6 @@ class GetInviteContractInfoUseCaseImplTest {
     private GetInviteContractInfoUseCaseImpl getInviteContractInfoUseCase;
 
     private User contractor;
-    private User newSupervisor;
     private Contract contract;
 
     @BeforeEach
@@ -49,7 +51,6 @@ class GetInviteContractInfoUseCaseImplTest {
 
         // 공통 테스트 데이터 설정
         contractor = InviteTestUtil.createUser(1L, "contractor", "contractor_nick");
-        newSupervisor = InviteTestUtil.createUser(2L, "newSupervisor", "newSupervisor_nick");
         contract = InviteTestUtil.createContract(1L, contractor);
         Participation contractorParticipation = InviteTestUtil.createParticipation(1L, contract, contractor, Role.CONTRACTOR);
         contract.addParticipation(contractorParticipation);
@@ -64,9 +65,10 @@ class GetInviteContractInfoUseCaseImplTest {
 
         when(contractRepository.findByUuid(contractUuid)).thenReturn(Optional.of(contract)); // N+1 해결을 위해 findByUuidWithParticipations 사용 권장
         when(valueOperations.get(supervisorCountKey)).thenReturn(5); // 자리가 남아있음
+        when(participationRepository.existsByContractIdAndRole(contract.getId(), Role.CONTRACTOR)).thenReturn(true);
 
         // when
-        InviteContractInfoResponse result = getInviteContractInfoUseCase.execute(contractUuid, newSupervisor);
+        InviteContractInfoResponse result = getInviteContractInfoUseCase.execute(contractUuid);
 
         // then
         assertThat(result).isNotNull();
@@ -85,21 +87,20 @@ class GetInviteContractInfoUseCaseImplTest {
         when(valueOperations.get(supervisorCountKey)).thenReturn(0); // 자리가 없음
 
         // when & then
-        assertThrows(AppException.class, () -> getInviteContractInfoUseCase.execute(contractUuid, newSupervisor));
+        assertThrows(AppException.class, () -> getInviteContractInfoUseCase.execute(contractUuid));
     }
 
     @Test
-    @DisplayName("이미 참여한 사용자가 접근 시 예외를 발생시킨다")
-    void getInviteContractInfo_WhenAlreadyParticipated_ThrowsException() {
+    @DisplayName("계약자 참여 정보가 없는 계약이면 예외를 발생시킨다")
+    void getInviteContractInfo_WhenContractorMissing_ThrowsException() {
         // given
         String contractUuid = contract.getUuid();
-        // 접근하려는 사용자가 이미 계약자로 참여한 사용자
-        User userWhoAlreadyParticipated = contractor;
 
         when(contractRepository.findByUuid(contractUuid)).thenReturn(Optional.of(contract));
         when(valueOperations.get(anyString())).thenReturn(5); // 자리는 남아있음
+        when(participationRepository.existsByContractIdAndRole(contract.getId(), Role.CONTRACTOR)).thenReturn(false);
 
         // when & then
-        assertThrows(AppException.class, () -> getInviteContractInfoUseCase.execute(contractUuid, userWhoAlreadyParticipated));
+        assertThrows(AppException.class, () -> getInviteContractInfoUseCase.execute(contractUuid));
     }
 }
