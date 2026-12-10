@@ -33,6 +33,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.LocalDate;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -124,7 +125,8 @@ class GetSupervisorProofListUseCaseSliceTest {
         savedProof1.addProofImage(savedImage1);
 
         entityManager.createNativeQuery("UPDATE proof SET created_at = :newCreatedAt WHERE id = :id")
-                .setParameter("newCreatedAt", LocalDateTime.of(2025, 7, 9, 0, 0))
+                .setParameter("newCreatedAt", LocalDate.now(ZoneId.of("Asia/Seoul")).withDayOfMonth(1)
+                        .atStartOfDay(ZoneId.of("Asia/Seoul")).plusSeconds(1).toOffsetDateTime()) // 이번 달 첫 순간(서울). 원래 2025-07-09 고정
                 .setParameter("id", savedProof1.getId())
                 .executeUpdate();
 
