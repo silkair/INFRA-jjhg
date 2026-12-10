@@ -18,6 +18,7 @@ import org.mockito.MockitoAnnotations;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Optional;
+import org.springframework.context.ApplicationEventPublisher;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -27,6 +28,9 @@ class PatchSupervisorParticipationUseCaseImplTest {
 
     @Mock
     private ContractRepository contractRepository;
+
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
 
     @InjectMocks
     private PatchSupervisorParticipationUseCaseImpl patchSupervisorParticipationUseCase;

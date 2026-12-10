@@ -19,6 +19,9 @@ import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.util.Optional;
+import me.jinjjahalgae.domain.participation.repository.ParticipationRepository;
+import org.springframework.context.ApplicationEventPublisher;
+import me.jinjjahalgae.global.storage.redis.usecase.invite.delete.DeleteInviteInfoUseCase;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -34,6 +37,13 @@ class CreateSupervisorParticipationUseCaseImplTest {
     private RedisTemplate<String, Object> redisTemplate;
     @Mock
     private ValueOperations<String, Object> valueOperations;
+
+    @Mock
+    private ParticipationRepository participationRepository;
+    @Mock
+    private ApplicationEventPublisher eventPublisher;
+    @Mock
+    private DeleteInviteInfoUseCase deleteInviteInfoUseCase;
 
     @InjectMocks
     private CreateSupervisorParticipationUseCaseImpl createSupervisorParticipationUseCase;
@@ -94,6 +104,7 @@ class CreateSupervisorParticipationUseCaseImplTest {
 
         when(contractRepository.findById(contract.getId())).thenReturn(Optional.of(contract));
         when(valueOperations.get(supervisorCountKey)).thenReturn(5);
+        when(participationRepository.existsByContractIdAndUserId(contract.getId(), user.getId())).thenReturn(true);
 
         // when & then
         assertThrows(AppException.class,

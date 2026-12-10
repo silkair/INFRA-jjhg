@@ -14,6 +14,7 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
+import java.time.ZoneOffset;
 
 public class ProofTestUtil {
 
@@ -26,7 +27,7 @@ public class ProofTestUtil {
                 .build();
 
         ReflectionTestUtils.setField(proof, "id", id);
-        ReflectionTestUtils.setField(proof, "createdAt", date);
+        ReflectionTestUtils.setField(proof, "createdAt", date.toInstant(ZoneOffset.UTC));
 
         return proof;
     }

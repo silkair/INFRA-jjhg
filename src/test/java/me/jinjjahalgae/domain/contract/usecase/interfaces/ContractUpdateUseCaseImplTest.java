@@ -281,6 +281,14 @@ class UpdateContractUseCaseTest {
     @DisplayName("계약 수정 시 기존 서명 삭제되고 새 서명 추가")
     void update_Success_WithResignature() {
         // Given
+        // 수정 전 계약자 서명이 있는 상태 (이 서명이 지워지고 새 서명으로 바뀌는지 본다)
+        contract.addParticipation(Participation.builder()
+                .contract(contract)
+                .user(contractor)
+                .imageKey("signature/old_signature_123.png")
+                .role(Role.CONTRACTOR)
+                .valid(true)
+                .build());
         int initialParticipationCount = contract.getParticipations().size();
 
         given(contractRepository.findByIdWithUser(contractId))
@@ -360,6 +368,6 @@ class UpdateContractUseCaseTest {
         // When & Then
         assertThatThrownBy(() -> contractUpdateUseCase.execute(contractorId, contractId, updateRequest))
                 .isInstanceOf(AppException.class)
-                .hasMessage("계약 상태 변경 중 충돌이 발생했습니다. 다시 시도해주세요.");
+                .hasMessage(ErrorCode.CONTRACT_STATUS_CONFLICT.getMessage());
     }
 }

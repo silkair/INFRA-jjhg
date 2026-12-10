@@ -1,0 +1,62 @@
+# 테스트 전용 설정 (@ActiveProfiles("test")).
+# 실제 비밀값이 아닌 더미 값만 둔다. 외부 서비스(MySQL·Redis·S3)에 접속하지 않는다.
+spring:
+  test:
+    database:
+      # @DataJpaTest가 자체 내장 DB로 바꾸지 않고 아래 H2 설정을 쓰게 한다
+      replace: none
+  datasource:
+    # user는 H2 예약어라 NON_KEYWORDS로 테이블 이름으로 쓸 수 있게 한다
+    url: jdbc:h2:mem:testdb;MODE=MySQL;NON_KEYWORDS=USER;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      password: ""
+      contract-invite: "test:contract:invite:"
+      contract-supervisors: "test:contract:supervisors:"
+
+jwt:
+  secret: test-only-dummy-secret-not-used-anywhere-else-0123456789abcdefghijklmnop
+  access-token-expiration: 1h
+  refresh-token-expiration: 14d
+
+oauth2:
+  kakao:
+    client-id: test
+    client-secret: test
+  naver:
+    client-id: test
+    client-secret: test
+
+invite:
+  expired-time: 24
+  max-supervisors: 5
+  invite-url-prefix: http://localhost/invite/
+
+cloud:
+  aws:
+    credentials:
+      access-key: test
+      secret-key: test
+    region:
+      static: ap-northeast-2
+    s3:
+      bucket: test-bucket
+      endpoint: ""
+
+firebase:
+  key-path: test-firebase-key.json
+
+cors:
+  origins: http://localhost
