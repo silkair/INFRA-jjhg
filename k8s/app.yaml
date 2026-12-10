@@ -38,7 +38,7 @@ spec:
                 topologyKey: kubernetes.io/hostname
       containers:
         - name: api
-          image: ghcr.io/silkair/infra-jjhg:sha-057678f
+          image: ghcr.io/silkair/infra-jjhg:sha-be666bd
           ports:
             - containerPort: 8080
           envFrom:
