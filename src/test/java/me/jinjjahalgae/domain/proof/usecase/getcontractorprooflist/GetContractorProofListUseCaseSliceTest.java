@@ -27,6 +27,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -57,8 +59,10 @@ class GetContractorProofListUseCaseSliceTest {
 
     Long contractId;
     Long userId;
-    int year = 2025;
-    int month = 7;
+    // 인증의 created_at은 저장 시각(현재)으로 들어가므로, 조회 연·월도 현재(서울 기준)로 맞춘다.
+    // 원래 2025년 7월로 고정돼 있어 그 달에만 통과했다.
+    int year = ZonedDateTime.now(ZoneId.of("Asia/Seoul")).getYear();
+    int month = ZonedDateTime.now(ZoneId.of("Asia/Seoul")).getMonthValue();
 
     @BeforeEach
     void setUp() {
