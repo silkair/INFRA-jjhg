@@ -12,6 +12,7 @@ on:
       - "gradle/**"
       - "gradlew"
       - "Dockerfile"
+      - ".trivyignore-gate"
   workflow_dispatch:            # Actions 화면에서 손으로도 실행할 수 있게
 
 permissions:
@@ -95,6 +96,7 @@ jobs:
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"
+          trivyignores: .trivyignore-gate   # 사유·기한을 적은 예외 목록 (게이트에만 적용)
           skip-setup-trivy: true        # 위 단계에서 설치한 trivy 재사용
 
       - name: 이미지 push
