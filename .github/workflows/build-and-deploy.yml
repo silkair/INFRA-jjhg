@@ -68,14 +68,37 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 이미지 빌드·push
+      - name: 이미지 빌드 (push 전에 검사하려고 러너에만 적재)
         uses: docker/build-push-action@v7
         with:
           context: .
-          push: true
+          load: true
+          push: false
           tags: ${{ env.IMAGE }}:${{ steps.vars.outputs.tag }}
           cache-from: type=gha          # Gradle 의존성 등 이전 빌드 결과 재사용
           cache-to: type=gha,mode=max
+
+      # trivy-action은 2026-03 태그 변조 사고가 있었다. 태그가 아니라 커밋 SHA로 고정한다
+      - name: 취약점 보고 (HIGH·CRITICAL 전체, 실패시키지 않음)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ steps.vars.outputs.tag }}
+          version: v0.70.0
+          severity: HIGH,CRITICAL
+          exit-code: "0"
+
+      - name: 취약점 게이트 (고칠 수 있는 CRITICAL이 있으면 실패 → push·배포 안 함)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:${{ steps.vars.outputs.tag }}
+          version: v0.70.0
+          severity: CRITICAL
+          ignore-unfixed: true
+          exit-code: "1"
+          skip-setup-trivy: true        # 위 단계에서 설치한 trivy 재사용
+
+      - name: 이미지 push
+        run: docker push "${IMAGE}:${{ steps.vars.outputs.tag }}"
 
       - name: 매니페스트의 이미지 태그 갱신 → ArgoCD가 감지해 배포
         env:
