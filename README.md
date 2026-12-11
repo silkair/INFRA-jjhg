@@ -38,3 +38,7 @@
 - 배포 자동화: [docs/infra/M3-gitops.md](docs/infra/M3-gitops.md)
 - 배포·GitOps 정리(블로그): [진짜할게를 쿠버네티스에 배포하고 GitOps로 자동화하기](https://silkair001.tistory.com/56)
 - 관측·알림 정리(블로그): [쿠버네티스 클러스터에 관측과 알림 붙이기](https://silkair001.tistory.com/57)
+- 부하 테스트: [docs/infra/A1-load-test.md](docs/infra/A1-load-test.md) · 블로그 [1편 부하 테스트](https://silkair001.tistory.com/58) · [2편 인증 캐시](https://silkair001.tistory.com/59)
+- 수평 확장(ShedLock·HPA·PDB·preStop): [docs/infra/B1-scale.md](docs/infra/B1-scale.md) · 블로그 [3편](https://silkair001.tistory.com/60)
+- 잘못된 배포 대응: [docs/infra/M6-1-rollback.md](docs/infra/M6-1-rollback.md) → 개선·재측정 [docs/infra/M6-1b-improve.md](docs/infra/M6-1b-improve.md) · 블로그 [4편](https://silkair001.tistory.com/61)
+- CI 품질 게이트(테스트·Trivy): [docs/infra/A2-ci-quality.md](docs/infra/A2-ci-quality.md)
