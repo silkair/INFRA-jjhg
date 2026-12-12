@@ -1,0 +1,120 @@
+# 배포 후 smoke 검사 (A2 ③)
+#
+# ArgoCD가 동기화를 마치고 모든 리소스가 Healthy가 된 뒤(PostSync) 이 Job을 띄운다.
+# 주요 GET API를 실제로 호출해 200이 아니면 Job이 실패하고, ArgoCD 동기화 결과도 실패로 남는다.
+# "뜨기는 하지만 API가 틀린 버전"(M6-1 시나리오 2)을 배포 단계에서 알아채기 위한 것이다.
+#
+# 한계: 배포를 막지는 않는다. PostSync는 롤링 업데이트가 끝난 뒤에 돈다.
+#       막으려면 새 버전에 트래픽 일부만 보내는 점진 배포(카나리아)가 필요하다.
+#
+# 토큰: 앱과 같은 규칙(HS512, sub = user id)으로 Job 안에서 직접 서명한다.
+#       smoke 전용 사용자(닉네임 smoke)를 미리 만들어 두고 그 id를 쓴다.
+#       만들기(cp1): bash scripts/issue-test-token-k8s.sh smoke >/dev/null  → 출력된 id를 SMOKE_USER_ID에
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: jjhg-smoke-script
+  namespace: jjhg
+data:
+  smoke.py: |
+    """배포 후 smoke 검사. 표준 라이브러리만 쓴다(추가 설치 없음)."""
+    import base64, hashlib, hmac, json, os, sys, time, urllib.request, urllib.error
+
+    BASE = os.environ["BASE_URL"].rstrip("/")
+    USER_ID = os.environ["SMOKE_USER_ID"]
+    SECRET = os.environ["JWT_SECRET"].encode()
+    ROUNDS = int(os.environ.get("ROUNDS", "3"))   # 각 API를 여러 번 불러, 우연히 한 파드만 맞는 경우를 줄인다
+
+    def b64url(b: bytes) -> str:
+        return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+    def token() -> str:
+        now = int(time.time())
+        header = b64url(json.dumps({"alg": "HS512"}, separators=(",", ":")).encode())
+        payload = b64url(json.dumps({"sub": USER_ID, "iat": now, "exp": now + 300}, separators=(",", ":")).encode())
+        signing_input = f"{header}.{payload}".encode()
+        sig = b64url(hmac.new(SECRET, signing_input, hashlib.sha512).digest())
+        return f"{header}.{payload}.{sig}"
+
+    # (이름, 경로, 인증 필요 여부). 모두 읽기 전용 GET이라 데이터를 바꾸지 않는다
+    CHECKS = [
+        ("health", "/health", False),
+        ("users_me", "/api/users/me", True),
+        ("contracts_list", "/api/contracts?role=CONTRACTOR&page=0&size=10", True),
+        ("notifications_unread", "/api/notifications/unread", True),
+    ]
+
+    def call(path: str, auth: bool) -> int:
+        req = urllib.request.Request(BASE + path)
+        if auth:
+            req.add_header("Authorization", "Bearer " + token())
+        try:
+            with urllib.request.urlopen(req, timeout=5) as r:
+                return r.status
+        except urllib.error.HTTPError as e:
+            return e.code
+        except Exception as e:   # 연결 실패·시간 초과
+            print(f"    연결 오류: {e}")
+            return 0
+
+    failed = 0
+    for name, path, auth in CHECKS:
+        codes = [call(path, auth) for _ in range(ROUNDS)]
+        ok = all(c == 200 for c in codes)
+        failed += 0 if ok else 1
+        print(f"{'OK  ' if ok else 'FAIL'} {name:22s} {codes}")
+
+    print(f"결과: {len(CHECKS) - failed}/{len(CHECKS)} 통과")
+    sys.exit(1 if failed else 0)
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: jjhg-smoke
+  namespace: jjhg
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    # 다음 동기화 때 새 Job을 만들기 직전에 지운다 → 마지막 결과(로그·성공/실패)가 남아 있다
+    argocd.argoproj.io/hook-delete-policy: BeforeHookCreation
+spec:
+  backoffLimit: 0                # 재시도하지 않는다. 한 번 실패하면 실패로 본다
+  activeDeadlineSeconds: 120
+  template:
+    metadata:
+      labels:
+        app: jjhg-smoke
+    spec:
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534         # nobody
+      containers:
+        - name: smoke
+          image: python:3.13-alpine
+          command: ["python", "/smoke/smoke.py"]
+          env:
+            - name: PYTHONDONTWRITEBYTECODE      # 읽기 전용 파일시스템이라 .pyc를 쓰지 않게
+              value: "1"
+            - name: BASE_URL
+              value: http://jjhg-api:8080      # Service로 직접 호출(Gateway 경로는 검사하지 않는다)
+            - name: SMOKE_USER_ID
+              value: "2743"                    # smoke 사용자 id (닉네임 smoke, 2026-12-12 생성)
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef: { name: jjhg-secrets, key: JWT_SECRET }
+          volumeMounts:
+            - name: script
+              mountPath: /smoke
+              readOnly: true
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { cpu: 200m, memory: 64Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: ["ALL"] }
+      volumes:
+        - name: script
+          configMap:
+            name: jjhg-smoke-script

@@ -83,6 +83,16 @@ spec:
           annotations:
             summary: '진짜할게 API 배포가 진행되지 않음 (새 파드가 준비되지 않음)'
 
+        # 배포 후 smoke 검사 실패(A2 ③). smoke-job.yaml의 PostSync Job이 실패하면 울린다.
+        # 실패한 Job은 다음 동기화 때까지 남아 있으므로, 다음 배포가 성공할 때까지 firing으로 유지된다
+        - alert: JjhgApiSmokeFailed
+          expr: kube_job_status_failed{namespace="jjhg", job_name="jjhg-smoke"} > 0
+          for: 0m
+          labels:
+            severity: critical
+          annotations:
+            summary: '진짜할게 API 배포 후 smoke 검사 실패 (배포는 됐지만 주요 API가 200이 아님)'
+
         # p95 응답 시간 500ms 초과가 5분 지속. 같은 이유로 최소 요청 수 조건을 둔다
         - alert: JjhgApiHighLatency
           expr: jjhg:latency_p95:rate5m > 0.5 and jjhg:requests:rate5m > 0.05
