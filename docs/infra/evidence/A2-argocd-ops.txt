@@ -1,0 +1,539 @@
+2026-12-14T01:21:01Z | Initiated automated sync to 'fdf4dc7f34142645f0f0a681d08da4b965e74971'
+2026-12-14T01:21:01Z | Initiated automated sync to 'fdf4dc7f34142645f0f0a681d08da4b965e74971'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were higher than current one, applying the highest rece
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:21:05Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:21:05Z | Tasks
+2026-12-14T01:21:05Z | Tasks
+2026-12-14T01:21:29Z | Tasks
+2026-12-14T01:21:29Z | Tasks
+2026-12-14T01:21:40Z | Tasks
+2026-12-14T01:21:40Z | Tasks
+2026-12-14T01:21:41Z | Tasks
+2026-12-14T01:21:41Z | Tasks
+2026-12-14T01:22:14Z | Tasks
+2026-12-14T01:22:35Z | Tasks
+2026-12-14T01:24:14Z | Tasks
+2026-12-14T01:24:30Z | Tasks
+2026-12-14T01:24:30Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'deployment.apps/jjhg-api configured' -\u003e 'Deployment \
+2026-12-14T01:24:30Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for healthy state of apps/Deployment/jjhg-api' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T01:24:30Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:24:40Z
+2026-12-14T01:24:30Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:24:40Z
+2026-12-14T01:24:40Z | Retrying operation. Attempt #1
+2026-12-14T01:24:40Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #1' -\u003e 'one or more tasks are running'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'deployment.apps/jjhg-api unchanged' -\u003e 'Deployment \
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recommended size matches current size'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:24:43Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:24:43Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for healthy state of /Namespace/jjhg and 19 more resources' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T01:24:43Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:25:03Z
+2026-12-14T01:24:43Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:25:03Z
+2026-12-14T01:25:03Z | Retrying operation. Attempt #2
+2026-12-14T01:25:03Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #2' -\u003e 'one or more tasks are running'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'deployment.apps/jjhg-api unchanged' -\u003e 'Deployment \
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recommended size matches current size'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:25:06Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:25:06Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for healthy state of /Namespace/jjhg and 19 more resources' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T01:25:06Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:25:46Z
+2026-12-14T01:25:06Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:25:46Z
+2026-12-14T01:25:46Z | Retrying operation. Attempt #3
+2026-12-14T01:25:46Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #3' -\u003e 'one or more tasks are running'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'deployment.apps/jjhg-api unchanged' -\u003e 'Deployment \
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recommended size matches current size'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:25:49Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:25:49Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for healthy state of /Namespace/jjhg and 19 more resources' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T01:25:49Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:25:49Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:25:55Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:14Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:20Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:23Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:39Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:39Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:39Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:39Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:39Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:39Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:40Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:49Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:49Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:26:50Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:27:00Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:27:04Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:27:09Z
+2026-12-14T01:27:09Z | Retrying operation. Attempt #4
+2026-12-14T01:27:09Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #4' -\u003e 'one or more tasks are running'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were lower than current one, applying the lowest recent
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:27:12Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:27:12Z | Tasks
+2026-12-14T01:27:13Z | Tasks
+2026-12-14T01:27:20Z | Tasks
+2026-12-14T01:27:20Z | Tasks
+2026-12-14T01:27:20Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api unchanged' -\u003e 'deployment.apps/jjhg-api unchanged'
+2026-12-14T01:27:20Z | Tasks
+2026-12-14T01:27:21Z | Tasks
+2026-12-14T01:27:21Z | Tasks
+2026-12-14T01:27:22Z | Tasks
+2026-12-14T01:27:22Z | Tasks
+2026-12-14T01:27:22Z | Tasks
+2026-12-14T01:27:25Z | Tasks
+2026-12-14T01:27:27Z | Tasks
+2026-12-14T01:27:27Z | Tasks
+2026-12-14T01:27:27Z | Tasks
+2026-12-14T01:27:27Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'job.batch/jjhg-smoke created' -\u003e 'Job has reached the specified backoff limit'
+2026-12-14T01:27:27Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T01:27:28Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:27:28Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:27:28Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:27:31Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:27:31Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:27:31Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:27:31Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:14Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:21Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:45Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:45Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:45Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:46Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:46Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:46Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:28:50Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:29:01Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:29:01Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:29:44Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T01:30:07Z
+2026-12-14T01:30:07Z | Retrying operation. Attempt #5
+2026-12-14T01:30:07Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #5' -\u003e 'one or more tasks are running'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api unchanged' -\u003e 'deployment.apps/jjhg-api unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recommended size matches current size'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:30:11Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:30:11Z | Tasks
+2026-12-14T01:30:11Z | Tasks
+2026-12-14T01:30:11Z | Tasks
+2026-12-14T01:30:11Z | Tasks
+2026-12-14T01:30:12Z | Tasks
+2026-12-14T01:30:12Z | Tasks
+2026-12-14T01:30:12Z | Tasks
+2026-12-14T01:30:14Z | Tasks
+2026-12-14T01:30:15Z | Tasks
+2026-12-14T01:30:16Z | Tasks
+2026-12-14T01:30:17Z | Tasks
+2026-12-14T01:30:17Z | Tasks
+2026-12-14T01:30:17Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'job.batch/jjhg-smoke created' -\u003e 'Job has reached the specified backoff limit'
+2026-12-14T01:30:17Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T01:30:17Z | updated 'argocd/jjhg' operation (phase: Failed)
+2026-12-14T01:30:17Z | Skipping auto-sync: application status is Synced
+2026-12-14T01:30:17Z | Skipping auto-sync: application status is Synced
+2026-12-14T01:32:17Z | Skipping auto-sync: application status is Synced
+2026-12-14T01:34:49Z | Initiated automated sync to 'ab668bb8c5e8fd619e54fd3fc09b2c50989d6efb'
+2026-12-14T01:34:50Z | Initiated automated sync to 'ab668bb8c5e8fd619e54fd3fc09b2c50989d6efb'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were higher than current one, applying the highest rece
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:34:53Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T01:34:53Z | Tasks
+2026-12-14T01:34:53Z | Tasks
+2026-12-14T01:34:56Z | Tasks
+2026-12-14T01:35:07Z | Tasks
+2026-12-14T01:35:08Z | Tasks
+2026-12-14T01:35:08Z | Tasks
+2026-12-14T01:35:09Z | Tasks
+2026-12-14T01:35:13Z | Tasks
+2026-12-14T01:35:18Z | Tasks
+2026-12-14T01:35:18Z | Tasks
+2026-12-14T01:35:19Z | Tasks
+2026-12-14T01:35:19Z | Tasks
+2026-12-14T01:35:33Z | Tasks
+2026-12-14T01:35:33Z | Tasks
+2026-12-14T01:35:33Z | Tasks
+2026-12-14T01:35:34Z | Tasks
+2026-12-14T01:35:34Z | Tasks
+2026-12-14T01:35:38Z | Tasks
+2026-12-14T01:35:44Z | Tasks
+2026-12-14T01:35:44Z | Tasks
+2026-12-14T01:35:44Z | Tasks
+2026-12-14T01:35:54Z | Tasks
+2026-12-14T01:35:54Z | Tasks
+2026-12-14T01:35:54Z | Tasks
+2026-12-14T01:35:54Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api configured' -\u003e 'deployment.apps/jjhg-api configured'
+2026-12-14T01:35:55Z | Tasks
+2026-12-14T01:35:55Z | Tasks
+2026-12-14T01:35:55Z | Tasks
+2026-12-14T01:35:56Z | Tasks
+2026-12-14T01:35:56Z | Tasks
+2026-12-14T01:35:56Z | Tasks
+2026-12-14T01:35:59Z | Tasks
+2026-12-14T01:36:00Z | Tasks
+2026-12-14T01:36:00Z | Tasks
+2026-12-14T01:36:01Z | Tasks
+2026-12-14T01:36:01Z | Tasks
+2026-12-14T01:36:01Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/jjhg-smoke created' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T01:36:01Z | Updating operation state. phase: Running -\u003e Succeeded, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'successfully synced (no more tasks)'
+2026-12-14T01:36:01Z | updated 'argocd/jjhg' operation (phase: Succeeded)
+2026-12-14T01:36:01Z | Skipping auto-sync: application status is Synced
+2026-12-14T01:39:05Z | Skipping auto-sync: application status is Synced
+2026-12-14T02:34:16Z | Initiated automated sync to 'f5f471b09442c0b886b6140ac31045df62004a95'
+2026-12-14T02:34:16Z | Initiated automated sync to 'f5f471b09442c0b886b6140ac31045df62004a95'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were higher than current one, applying the highest rece
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:34:19Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:34:19Z | Tasks
+2026-12-14T02:34:19Z | Tasks
+2026-12-14T02:34:22Z | Tasks
+2026-12-14T02:34:28Z | Tasks
+2026-12-14T02:34:28Z | Tasks
+2026-12-14T02:34:28Z | Tasks
+2026-12-14T02:34:28Z | Tasks
+2026-12-14T02:34:28Z | Tasks
+2026-12-14T02:34:33Z | Tasks
+2026-12-14T02:34:38Z | Tasks
+2026-12-14T02:34:38Z | Tasks
+2026-12-14T02:34:38Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api configured' -\u003e 'deployment.apps/jjhg-api configured'
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:39Z | Tasks
+2026-12-14T02:34:40Z | Tasks
+2026-12-14T02:34:40Z | Tasks
+2026-12-14T02:34:40Z | Tasks
+2026-12-14T02:34:42Z | Tasks
+2026-12-14T02:34:43Z | Tasks
+2026-12-14T02:34:43Z | Tasks
+2026-12-14T02:34:44Z | Tasks
+2026-12-14T02:34:44Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'job.batch/jjhg-smoke created' -\u003e 'Job has reached the specified backoff limit'
+2026-12-14T02:34:44Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T02:34:44Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:34:54Z
+2026-12-14T02:34:44Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:34:54Z
+2026-12-14T02:34:49Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:34:54Z
+2026-12-14T02:34:49Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:34:54Z
+2026-12-14T02:34:50Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:34:54Z
+2026-12-14T02:34:50Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:34:54Z
+2026-12-14T02:34:54Z | Retrying operation. Attempt #1
+2026-12-14T02:34:54Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #1' -\u003e 'one or more tasks are running'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api unchanged' -\u003e 'deployment.apps/jjhg-api unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were higher than current one, applying the highest rece
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:34:56Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:34:56Z | Tasks
+2026-12-14T02:34:57Z | Tasks
+2026-12-14T02:34:57Z | Tasks
+2026-12-14T02:34:57Z | Tasks
+2026-12-14T02:34:57Z | Tasks
+2026-12-14T02:34:57Z | Tasks
+2026-12-14T02:34:59Z | Tasks
+2026-12-14T02:35:00Z | Tasks
+2026-12-14T02:35:00Z | Tasks
+2026-12-14T02:35:01Z | Tasks
+2026-12-14T02:35:01Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'job.batch/jjhg-smoke created' -\u003e 'Job has reached the specified backoff limit'
+2026-12-14T02:35:01Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T02:35:01Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:35:21Z
+2026-12-14T02:35:01Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:35:21Z
+2026-12-14T02:35:21Z | Retrying operation. Attempt #2
+2026-12-14T02:35:21Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #2' -\u003e 'one or more tasks are running'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api unchanged' -\u003e 'deployment.apps/jjhg-api unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were higher than current one, applying the highest rece
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:35:24Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:35:24Z | Tasks
+2026-12-14T02:35:24Z | Tasks
+2026-12-14T02:35:24Z | Tasks
+2026-12-14T02:35:24Z | Tasks
+2026-12-14T02:35:24Z | Tasks
+2026-12-14T02:35:24Z | Tasks
+2026-12-14T02:35:24Z | Tasks
+2026-12-14T02:35:24Z | Tasks
+2026-12-14T02:35:26Z | Tasks
+2026-12-14T02:35:27Z | Tasks
+2026-12-14T02:35:28Z | Tasks
+2026-12-14T02:35:28Z | Tasks
+2026-12-14T02:35:28Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'job.batch/jjhg-smoke created' -\u003e 'Job has reached the specified backoff limit'
+2026-12-14T02:35:28Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T02:35:28Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:36:08Z
+2026-12-14T02:35:28Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:36:08Z
+2026-12-14T02:36:08Z | Retrying operation. Attempt #3
+2026-12-14T02:36:08Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #3' -\u003e 'one or more tasks are running'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api unchanged' -\u003e 'deployment.apps/jjhg-api unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were higher than current one, applying the highest rece
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:36:10Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:36:11Z | Tasks
+2026-12-14T02:36:11Z | Tasks
+2026-12-14T02:36:11Z | Tasks
+2026-12-14T02:36:11Z | Tasks
+2026-12-14T02:36:11Z | Tasks
+2026-12-14T02:36:11Z | Tasks
+2026-12-14T02:36:11Z | Tasks
+2026-12-14T02:36:11Z | Tasks
+2026-12-14T02:36:13Z | Tasks
+2026-12-14T02:36:14Z | Tasks
+2026-12-14T02:36:15Z | Tasks
+2026-12-14T02:36:15Z | Tasks
+2026-12-14T02:36:15Z | Tasks
+2026-12-14T02:36:15Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'job.batch/jjhg-smoke created' -\u003e 'Job has reached the specified backoff limit'
+2026-12-14T02:36:16Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T02:36:16Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:37:36Z
+2026-12-14T02:36:16Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:37:36Z
+2026-12-14T02:37:36Z | Retrying operation. Attempt #4
+2026-12-14T02:37:36Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #4' -\u003e 'one or more tasks are running'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api unchanged' -\u003e 'deployment.apps/jjhg-api unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were higher than current one, applying the highest rece
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:37:39Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:37:39Z | Tasks
+2026-12-14T02:37:39Z | Tasks
+2026-12-14T02:37:39Z | Tasks
+2026-12-14T02:37:39Z | Tasks
+2026-12-14T02:37:39Z | Tasks
+2026-12-14T02:37:39Z | Tasks
+2026-12-14T02:37:39Z | Tasks
+2026-12-14T02:37:40Z | Tasks
+2026-12-14T02:37:42Z | Tasks
+2026-12-14T02:37:43Z | Tasks
+2026-12-14T02:37:43Z | Tasks
+2026-12-14T02:37:44Z | Tasks
+2026-12-14T02:37:44Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'job.batch/jjhg-smoke created' -\u003e 'Job has reached the specified backoff limit'
+2026-12-14T02:37:44Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T02:37:44Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:40:24Z
+2026-12-14T02:37:44Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:40:24Z
+2026-12-14T02:38:14Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:40:24Z
+2026-12-14T02:38:21Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:40:24Z
+2026-12-14T02:40:14Z | Skipping retrying in-progress operation. Attempting again at: 2026-12-14T02:40:24Z
+2026-12-14T02:40:24Z | Retrying operation. Attempt #5
+2026-12-14T02:40:24Z | Updating operation state. phase: Running -\u003e Running, message: 'Retrying operation. Attempt #5' -\u003e 'one or more tasks are running'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'namespace/jjhg unchanged' -\u003e 'namespace/jjhg unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'poddisruptionbudget.policy/jjhg-api configured' -\u003e 'PodDisruptionBudget has SufficientPods'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-api-config unchanged' -\u003e 'configmap/jjhg-api-config unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-dashboard unchanged' -\u003e 'configmap/jjhg-dashboard unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'configmap/jjhg-smoke-script unchanged' -\u003e 'configmap/jjhg-smoke-script unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/jjhg-api unchanged' -\u003e 'service/jjhg-api unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/mysql unchanged' -\u003e 'service/mysql unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/redis unchanged' -\u003e 'service/redis unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'service/rustfs unchanged' -\u003e 'service/rustfs unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'deployment.apps/jjhg-api unchanged' -\u003e 'deployment.apps/jjhg-api unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'horizontalpodautoscaler.autoscaling/jjhg-api unchanged' -\u003e 'recent recommendations were higher than current one, applying the highest rece
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/mysql configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/redis configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'statefulset.apps/rustfs configured' -\u003e 'partitioned roll out complete: 1 new pods have been updated...'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'job.batch/s3-bucket-init unchanged' -\u003e 'Reached expected number of succeeded pods'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'prometheusrule.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/jjhg-api configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged' -\u003e 'servicemonitor.monitoring.coreos.com/jjhg-api unchanged'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-console configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:40:26Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Succeeded', message 'httproute.gateway.networking.k8s.io/rustfs-s3 configured' -\u003e 'HTTPRoute is healthy'
+2026-12-14T02:40:27Z | Tasks
+2026-12-14T02:40:27Z | Tasks
+2026-12-14T02:40:27Z | Tasks
+2026-12-14T02:40:27Z | Tasks
+2026-12-14T02:40:27Z | Tasks
+2026-12-14T02:40:27Z | Tasks
+2026-12-14T02:40:27Z | Tasks
+2026-12-14T02:40:27Z | Tasks
+2026-12-14T02:40:29Z | Tasks
+2026-12-14T02:40:30Z | Tasks
+2026-12-14T02:40:30Z | Tasks
+2026-12-14T02:40:31Z | Tasks
+2026-12-14T02:40:31Z | Updating resource result, status: 'Synced' -\u003e 'Synced', phase 'Running' -\u003e 'Failed', message 'job.batch/jjhg-smoke created' -\u003e 'Job has reached the specified backoff limit'
+2026-12-14T02:40:31Z | Updating operation state. phase: Running -\u003e Failed, message: 'waiting for completion of hook batch/Job/jjhg-smoke' -\u003e 'one or more synchronization tasks completed unsuccessfully'
+2026-12-14T02:40:31Z | updated 'argocd/jjhg' operation (phase: Failed)
+2026-12-14T02:40:31Z | Skipping auto-sync: application status is Synced
+2026-12-14T02:40:31Z | Skipping auto-sync: application status is Synced

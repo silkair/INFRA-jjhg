@@ -1,0 +1,5 @@
+OK   health                 [200, 200, 200]
+OK   users_me               [200, 200, 200]
+OK   contracts_list         [200, 200, 200]
+FAIL notifications_unread   [500, 500, 500]
+결과: 3/4 통과

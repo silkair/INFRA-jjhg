@@ -1,0 +1,123 @@
+2026-12-14 01:09:41 NAME                       READY   STATUS    RESTARTS      AGE     IP               NODE     NOMINATED NODE   READINESS GATES
+2026-12-14 01:09:41 jjhg-api-c99f75486-nxzk2   1/1     Running   2 (39m ago)   2d23h   10.244.46.18     k8s-w2   <none>           <none>
+2026-12-14 01:09:41 jjhg-api-c99f75486-zq6pp   1/1     Running   2 (39m ago)   2d23h   10.244.228.107   k8s-w1   <none>           <none>
+2026-12-14 01:10:58 jjhg-api-c99f75486-nn8xf   0/1     Pending   0             0s      <none>           <none>   <none>           <none>
+2026-12-14 01:10:58 jjhg-api-c99f75486-b7xwj   0/1     Pending   0             0s      <none>           <none>   <none>           <none>
+2026-12-14 01:10:58 jjhg-api-c99f75486-nn8xf   0/1     Pending   0             0s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:10:58 jjhg-api-c99f75486-b7xwj   0/1     Pending   0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:10:58 jjhg-api-c99f75486-nn8xf   0/1     ContainerCreating   0             0s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:10:58 jjhg-api-c99f75486-b7xwj   0/1     ContainerCreating   0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:10:59 jjhg-api-c99f75486-b7xwj   0/1     ContainerCreating   0             1s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:10:59 jjhg-api-c99f75486-nn8xf   0/1     ContainerCreating   0             1s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:10:59 jjhg-api-c99f75486-b7xwj   0/1     ContainerCreating   0             1s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:10:59 jjhg-api-c99f75486-nn8xf   0/1     ContainerCreating   0             1s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:10:59 jjhg-api-c99f75486-b7xwj   0/1     Running             0             1s      10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:10:59 jjhg-api-c99f75486-nn8xf   0/1     Running             0             1s      10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:11:03 jjhg-api-c99f75486-nn8xf   0/1     Running             0             5s      10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:11:03 jjhg-api-c99f75486-b7xwj   0/1     Running             0             5s      10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:11:19 jjhg-api-c99f75486-nn8xf   0/1     Running             0             21s     10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:11:19 jjhg-api-c99f75486-nn8xf   1/1     Running             0             21s     10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:11:19 jjhg-api-c99f75486-b7xwj   0/1     Running             0             21s     10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:11:19 jjhg-api-c99f75486-b7xwj   1/1     Running             0             21s     10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:17:44 jjhg-api-c99f75486-nn8xf   1/1     Terminating         0             6m46s   10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:17:44 jjhg-api-c99f75486-nn8xf   1/1     Terminating         0             6m46s   10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:17:54 jjhg-api-c99f75486-nn8xf   1/1     Terminating         0             6m56s   10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:17:54 jjhg-api-c99f75486-nn8xf   0/1     Error               0             6m56s   10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:17:55 jjhg-api-c99f75486-nn8xf   0/1     Error               0             6m57s   10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:17:55 jjhg-api-c99f75486-nn8xf   0/1     Error               0             6m57s   10.244.46.33     k8s-w2   <none>           <none>
+2026-12-14 01:21:02 jjhg-api-7b4bd767d5-ghx7c   0/1     Pending             0             0s      <none>           <none>   <none>           <none>
+2026-12-14 01:21:02 jjhg-api-7b4bd767d5-ghx7c   0/1     Pending             0             0s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:21:02 jjhg-api-7b4bd767d5-ghx7c   0/1     ContainerCreating   0             0s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:21:03 jjhg-api-7b4bd767d5-ghx7c   0/1     ContainerCreating   0             1s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:21:03 jjhg-api-7b4bd767d5-ghx7c   0/1     ContainerCreating   0             1s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:21:29 jjhg-api-c99f75486-b7xwj    1/1     Terminating         0             10m     10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:21:29 jjhg-api-c99f75486-b7xwj    1/1     Terminating         0             10m     10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:21:40 jjhg-api-c99f75486-b7xwj    1/1     Terminating         0             10m     10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:21:40 jjhg-api-c99f75486-b7xwj    0/1     Error               0             10m     10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:21:40 jjhg-api-c99f75486-b7xwj    0/1     Error               0             10m     10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:21:40 jjhg-api-c99f75486-b7xwj    0/1     Error               0             10m     10.244.228.103   k8s-w1   <none>           <none>
+2026-12-14 01:26:20 jjhg-api-7b4bd767d5-ghx7c   0/1     Running             0             5m18s   10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:26:23 jjhg-api-7b4bd767d5-ghx7c   0/1     Running             0             5m21s   10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:26:38 jjhg-api-7b4bd767d5-ghx7c   0/1     Running             0             5m36s   10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:26:38 jjhg-api-7b4bd767d5-ghx7c   1/1     Running             0             5m36s   10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:26:39 jjhg-api-c99f75486-nxzk2    1/1     Terminating         2 (56m ago)   2d23h   10.244.46.18     k8s-w2   <none>           <none>
+2026-12-14 01:26:39 jjhg-api-c99f75486-nxzk2    1/1     Terminating         2 (56m ago)   2d23h   10.244.46.18     k8s-w2   <none>           <none>
+2026-12-14 01:26:39 jjhg-api-7b4bd767d5-lr8q6   0/1     Pending             0             0s      <none>           <none>   <none>           <none>
+2026-12-14 01:26:39 jjhg-api-7b4bd767d5-lr8q6   0/1     Pending             0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:26:39 jjhg-api-7b4bd767d5-lr8q6   0/1     Pending             0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:26:40 jjhg-api-7b4bd767d5-lr8q6   0/1     ContainerCreating   0             1s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:26:49 jjhg-api-c99f75486-nxzk2    1/1     Terminating         2 (56m ago)   2d23h   10.244.46.18     k8s-w2   <none>           <none>
+2026-12-14 01:26:49 jjhg-api-c99f75486-nxzk2    0/1     Error               2 (56m ago)   2d23h   10.244.46.18     k8s-w2   <none>           <none>
+2026-12-14 01:26:50 jjhg-api-c99f75486-nxzk2    0/1     Error               2 (56m ago)   2d23h   10.244.46.18     k8s-w2   <none>           <none>
+2026-12-14 01:26:50 jjhg-api-c99f75486-nxzk2    0/1     Error               2 (56m ago)   2d23h   10.244.46.18     k8s-w2   <none>           <none>
+2026-12-14 01:27:00 jjhg-api-7b4bd767d5-lr8q6   0/1     Running             0             21s     10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:27:04 jjhg-api-7b4bd767d5-lr8q6   0/1     Running             0             25s     10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:27:20 jjhg-api-7b4bd767d5-lr8q6   0/1     Running             0             41s     10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:27:20 jjhg-api-7b4bd767d5-lr8q6   1/1     Running             0             41s     10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:27:20 jjhg-api-c99f75486-zq6pp    1/1     Terminating         2 (57m ago)   2d23h   10.244.228.107   k8s-w1   <none>           <none>
+2026-12-14 01:27:20 jjhg-api-c99f75486-zq6pp    1/1     Terminating         2 (57m ago)   2d23h   10.244.228.107   k8s-w1   <none>           <none>
+2026-12-14 01:27:31 jjhg-api-c99f75486-zq6pp    1/1     Terminating         2 (57m ago)   2d23h   10.244.228.107   k8s-w1   <none>           <none>
+2026-12-14 01:27:31 jjhg-api-c99f75486-zq6pp    0/1     Error               2 (57m ago)   2d23h   10.244.228.107   k8s-w1   <none>           <none>
+2026-12-14 01:27:31 jjhg-api-c99f75486-zq6pp    0/1     Error               2 (57m ago)   2d23h   10.244.228.107   k8s-w1   <none>           <none>
+2026-12-14 01:27:31 jjhg-api-c99f75486-zq6pp    0/1     Error               2 (57m ago)   2d23h   10.244.228.107   k8s-w1   <none>           <none>
+2026-12-14 01:28:45 jjhg-api-7b4bd767d5-fj46r   0/1     Pending             0             0s      <none>           <none>   <none>           <none>
+2026-12-14 01:28:45 jjhg-api-7b4bd767d5-fj46r   0/1     Pending             0             0s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:28:45 jjhg-api-7b4bd767d5-fj46r   0/1     ContainerCreating   0             0s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:28:46 jjhg-api-7b4bd767d5-fj46r   0/1     ContainerCreating   0             1s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:28:46 jjhg-api-7b4bd767d5-fj46r   0/1     ContainerCreating   0             1s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:28:46 jjhg-api-7b4bd767d5-fj46r   0/1     Running             0             1s      10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:28:50 jjhg-api-7b4bd767d5-fj46r   0/1     Running             0             5s      10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:29:01 jjhg-api-7b4bd767d5-fj46r   0/1     Running             0             16s     10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:29:01 jjhg-api-7b4bd767d5-fj46r   1/1     Running             0             16s     10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:34:51 jjhg-api-c99f75486-b52l7    0/1     Pending             0             0s      <none>           <none>   <none>           <none>
+2026-12-14 01:34:51 jjhg-api-c99f75486-b52l7    0/1     Pending             0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:34:51 jjhg-api-c99f75486-b52l7    0/1     ContainerCreating   0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:34:51 jjhg-api-c99f75486-b52l7    0/1     ContainerCreating   0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:34:52 jjhg-api-c99f75486-b52l7    0/1     ContainerCreating   0             1s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:34:52 jjhg-api-c99f75486-b52l7    0/1     Running             0             1s      10.244.228.89    k8s-w1   <none>           <none>
+2026-12-14 01:34:56 jjhg-api-c99f75486-b52l7    0/1     Running             0             5s      10.244.228.89    k8s-w1   <none>           <none>
+2026-12-14 01:35:07 jjhg-api-c99f75486-b52l7    0/1     Running             0             16s     10.244.228.89    k8s-w1   <none>           <none>
+2026-12-14 01:35:07 jjhg-api-c99f75486-b52l7    1/1     Running             0             16s     10.244.228.89    k8s-w1   <none>           <none>
+2026-12-14 01:35:07 jjhg-api-7b4bd767d5-lr8q6   1/1     Terminating         0             8m28s   10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:35:07 jjhg-api-7b4bd767d5-lr8q6   1/1     Terminating         0             8m28s   10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:35:07 jjhg-api-c99f75486-xqqdl    0/1     Pending             0             0s      <none>           <none>   <none>           <none>
+2026-12-14 01:35:07 jjhg-api-c99f75486-xqqdl    0/1     Pending             0             0s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:35:07 jjhg-api-c99f75486-xqqdl    0/1     ContainerCreating   0             0s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:35:08 jjhg-api-c99f75486-xqqdl    0/1     ContainerCreating   0             1s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:35:08 jjhg-api-c99f75486-xqqdl    0/1     ContainerCreating   0             1s      <none>           k8s-w2   <none>           <none>
+2026-12-14 01:35:08 jjhg-api-c99f75486-xqqdl    0/1     Running             0             1s      10.244.46.25     k8s-w2   <none>           <none>
+2026-12-14 01:35:13 jjhg-api-c99f75486-xqqdl    0/1     Running             0             6s      10.244.46.25     k8s-w2   <none>           <none>
+2026-12-14 01:35:18 jjhg-api-7b4bd767d5-lr8q6   1/1     Terminating         0             8m39s   10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:35:18 jjhg-api-7b4bd767d5-lr8q6   0/1     Error               0             8m39s   10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:35:19 jjhg-api-7b4bd767d5-lr8q6   0/1     Error               0             8m40s   10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:35:19 jjhg-api-7b4bd767d5-lr8q6   0/1     Error               0             8m40s   10.244.228.115   k8s-w1   <none>           <none>
+2026-12-14 01:35:33 jjhg-api-c99f75486-xqqdl    0/1     Running             0             26s     10.244.46.25     k8s-w2   <none>           <none>
+2026-12-14 01:35:33 jjhg-api-c99f75486-xqqdl    1/1     Running             0             26s     10.244.46.25     k8s-w2   <none>           <none>
+2026-12-14 01:35:33 jjhg-api-7b4bd767d5-ghx7c   1/1     Terminating         0             14m     10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:35:33 jjhg-api-7b4bd767d5-ghx7c   1/1     Terminating         0             14m     10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:35:33 jjhg-api-c99f75486-5kfd2    0/1     Pending             0             0s      <none>           <none>   <none>           <none>
+2026-12-14 01:35:33 jjhg-api-c99f75486-5kfd2    0/1     Pending             0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:35:33 jjhg-api-c99f75486-5kfd2    0/1     ContainerCreating   0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:35:34 jjhg-api-c99f75486-5kfd2    0/1     ContainerCreating   0             0s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:35:34 jjhg-api-c99f75486-5kfd2    0/1     ContainerCreating   0             1s      <none>           k8s-w1   <none>           <none>
+2026-12-14 01:35:34 jjhg-api-c99f75486-5kfd2    0/1     Running             0             1s      10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:35:38 jjhg-api-c99f75486-5kfd2    0/1     Running             0             5s      10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:35:43 jjhg-api-7b4bd767d5-ghx7c   1/1     Terminating         0             14m     10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:35:44 jjhg-api-7b4bd767d5-ghx7c   0/1     Error               0             14m     10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:35:44 jjhg-api-7b4bd767d5-ghx7c   0/1     Error               0             14m     10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:35:44 jjhg-api-7b4bd767d5-ghx7c   0/1     Error               0             14m     10.244.46.32     k8s-w2   <none>           <none>
+2026-12-14 01:35:54 jjhg-api-c99f75486-5kfd2    0/1     Running             0             21s     10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:35:54 jjhg-api-c99f75486-5kfd2    1/1     Running             0             21s     10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:35:54 jjhg-api-7b4bd767d5-fj46r   1/1     Terminating         0             7m9s    10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:35:54 jjhg-api-7b4bd767d5-fj46r   1/1     Terminating         0             7m9s    10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:36:05 jjhg-api-7b4bd767d5-fj46r   1/1     Terminating         0             7m20s   10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:36:05 jjhg-api-7b4bd767d5-fj46r   0/1     Error               0             7m20s   10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:36:05 jjhg-api-7b4bd767d5-fj46r   0/1     Error               0             7m20s   10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:36:05 jjhg-api-7b4bd767d5-fj46r   0/1     Error               0             7m20s   10.244.46.7      k8s-w2   <none>           <none>
+2026-12-14 01:44:17 jjhg-api-c99f75486-5kfd2    1/1     Terminating         0             8m44s   10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:44:17 jjhg-api-c99f75486-5kfd2    1/1     Terminating         0             8m44s   10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:44:27 jjhg-api-c99f75486-5kfd2    1/1     Terminating         0             8m54s   10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:44:27 jjhg-api-c99f75486-5kfd2    0/1     Error               0             8m54s   10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:44:28 jjhg-api-c99f75486-5kfd2    0/1     Error               0             8m55s   10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:44:28 jjhg-api-c99f75486-5kfd2    0/1     Error               0             8m55s   10.244.228.112   k8s-w1   <none>           <none>
+2026-12-14 01:44:28 jjhg-api-c99f75486-5kfd2    0/1     Error               0             8m55s   10.244.228.112   k8s-w1   <none>           <none>
