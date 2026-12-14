@@ -1,0 +1,83 @@
+
+$ cd /c/ProjecT/INFRA-jjhg
+$ sed -i '/^      affinity:$/d' k8s/app.yaml
+$ git diff                      # affinity: 한 줄만 지워졌는지
+$ bash scripts/check-manifests.sh ; echo "종료 코드: $?"
+$ git commit -qam "test: 매니페스트 검사 확인 1 — affinity 키 누락"
+$ git push origin test/manifest-check
+diff --git a/k8s/app.yaml b/k8s/app.yaml
+index 19e8e0d..54613bd 100644
+--- a/k8s/app.yaml
++++ b/k8s/app.yaml
+@@ -27,7 +27,6 @@ spec:
+     spec:
+       # 종료 순서: preStop 10초 대기 → SIGTERM → Spring 정상 종료(최대 30초). 합계보다 넉넉하게 45초
+       terminationGracePeriodSeconds: 45
+-      affinity:
+         podAntiAffinity:
+           preferredDuringSchedulingIgnoredDuringExecution:
+             - weight: 100
+== 1) kubeconform: 파일 20개, 쿠버네티스 1.37.0
+k8s/app.yaml - failed validation: error unmarshalling resource: error converting YAML to JSON: yaml: line 30: mapping values are not allowed in this context
+Summary: 32 resources found in 20 files - Valid: 31, Invalid: 0, Errors: 1, Skipped: 0
+종료 코드: 1
+
+$ git reset --hard HEAD~1       # 경우 1 커밋 제거 (테스트 브랜치라 괜찮음)
+$ sed -i 's/progressDeadlineSeconds:/progressDeadlineSecond:/' k8s/app.yaml
+$ git diff
+$ bash scripts/check-manifests.sh ; echo "종료 코드: $?"
+$ git commit -qam "test: 매니페스트 검사 확인 2 — 필드 이름 오타"
+$ git push -f origin test/manifest-check
+HEAD is now at a23bf83 ci: 매니페스트 검사 (kubeconform 스키마·promtool 알림 식), push 전 로컬 실행용 스크립트
+diff --git a/k8s/app.yaml b/k8s/app.yaml
+index 19e8e0d..23223bd 100644
+--- a/k8s/app.yaml
++++ b/k8s/app.yaml
+@@ -14,7 +14,7 @@ spec:
+       maxUnavailable: 0
+       maxSurge: 1
+   # 3분 동안 진행이 없으면 실패로 표시한다(기본 10분). 배포 멈춤 알림(alerts-jjhg.yaml)이 이 상태를 본다
+-  progressDeadlineSeconds: 180
++  progressDeadlineSecond: 180
+   selector:
+     matchLabels:
+       app: jjhg-api
+== 1) kubeconform: 파일 20개, 쿠버네티스 1.37.0
+k8s/app.yaml - Deployment jjhg-api is invalid: problem validating schema. Check JSON formatting: jsonschema validation failed with 'https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/v1.37.0-standalone-strict/deployment-apps-v1.json#' - at '/spec': additional properties 'progressDeadlineSecond' not allowed
+Summary: 32 resources found in 20 files - Valid: 31, Invalid: 1, Errors: 0, Skipped: 0
+종료 코드: 1
+
+$ git reset --hard HEAD~1
+$ sed -i 's/rate2m > 0.10 and/rate2m > > 0.10 and/' k8s/alerts-jjhg.yaml
+$ git diff
+$ bash scripts/check-manifests.sh ; echo "종료 코드: $?"
+$ git commit -qam "test: 매니페스트 검사 확인 3 — 알림 식 문법 오류"
+$ git push -f origin test/manifest-check
+HEAD is now at a23bf83 ci: 매니페스트 검사 (kubeconform 스키마·promtool 알림 식), push 전 로컬 실행용 스크립트
+diff --git a/k8s/alerts-jjhg.yaml b/k8s/alerts-jjhg.yaml
+index 4a9f4e3..dd6fbd3 100644
+--- a/k8s/alerts-jjhg.yaml
++++ b/k8s/alerts-jjhg.yaml
+@@ -66,7 +66,7 @@ spec:
+         # 기준 근거: A1·B1·M6-1 측정 중 장애를 넣지 않은 구간의 5xx 비율은 0%였다.
+         # 초당 1요청 미만에서는 몇 건 오류로도 비율이 크게 흔들리므로 보지 않는다
+         - alert: JjhgApiErrorSpike
+-          expr: jjhg:error_ratio:rate2m > 0.10 and jjhg:requests:rate2m > 1
++          expr: jjhg:error_ratio:rate2m > > 0.10 and jjhg:requests:rate2m > 1
+           for: 1m
+           labels:
+             severity: critical
+== 1) kubeconform: 파일 20개, 쿠버네티스 1.37.0
+Summary: 32 resources found in 20 files - Valid: 32, Invalid: 0, Errors: 0, Skipped: 0
+== 2) promtool: 알림 규칙 식
+yq 또는 promtool이 없어 건너뜀 (CI에서는 검사한다)
+매니페스트 검사 통과
+종료 코드: 0
+
+$
+
+$ git reset --hard HEAD~1
+$ git push -f origin test/manifest-check     # 정상 상태로 되돌림
+HEAD is now at a23bf83 ci: 매니페스트 검사 (kubeconform 스키마·promtool 알림 식), push 전 로컬 실행용 스크립트
+
+$

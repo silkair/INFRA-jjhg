@@ -1,4 +1,4 @@
-# A2 — CI 품질 게이트 (테스트·이미지 취약점 검사·배포 후 smoke 검사)
+# A2 — CI 품질 게이트 (테스트·이미지 취약점 검사·배포 후 smoke 검사·매니페스트 검사)
 
 M3에서 만든 CI는 코드를 받아 이미지를 만들고 태그를 커밋하는 일만 했다. "이걸 배포해도 되나"를 판단하는 단계가 없었다. M6-1에서 뜨기만 하는 고장 난 버전이 그대로 배포되는 것을 확인했고, 이번에 배포 경로에 검사 단계를 넣는다.
 
@@ -15,6 +15,8 @@ M3에서 만든 CI는 코드를 받아 이미지를 만들고 태그를 커밋�
                   → Trivy 게이트 (고칠 수 있는 CRITICAL → 실패 시 중단)
                   → 이미지 push → 태그 커밋 → ArgoCD 배포
                                                    → [PostSync] smoke 검사 ──실패 시 알림
+
+매니페스트(k8s/·argocd/) 변경: push 전 로컬 검사 → push → [manifest-check] 같은 검사 ──실패 시 GitHub 메일
 ```
 
 | 단계 | 잡는 것 | 실패하면 |
@@ -22,8 +24,9 @@ M3에서 만든 CI는 코드를 받아 이미지를 만들고 태그를 커밋�
 | test 잡 | 코드 로직 오류 | build 잡이 돌지 않음 (`needs: test`) |
 | Trivy 게이트 | 이미지에 든 알려진 취약점 중 수정판이 있는 CRITICAL | 이미지 push·태그 커밋 없음 |
 | smoke 검사 | 배포된 버전의 주요 API가 200이 아님 | Discord 알림 (배포는 이미 끝난 상태) |
+| 매니페스트 검사 | YAML 문법 오류, 필드 오타·누락, 알림 식 문법 오류 | 로컬: push 전에 멈춤 / CI: GitHub 실패 메일 |
 
-test·Trivy가 실패하면 태그 커밋이 없으므로 ArgoCD 배포도 일어나지 않는다. smoke 검사는 배포 **뒤에** 돌기 때문에 배포를 막지 못하고 알리기만 한다.
+test·Trivy가 실패하면 태그 커밋이 없으므로 ArgoCD 배포도 일어나지 않는다. smoke 검사는 배포 **뒤에** 돌기 때문에 배포를 막지 못하고 알리기만 한다. 매니페스트 검사도 CI 쪽은 push 뒤에 돌아 알리기만 하고, 막는 것은 push 전 로컬 실행이 맡는다.
 
 ## 1. 테스트 게이트
 
@@ -264,6 +267,63 @@ PostSync 훅이 실패하면 ArgoCD는 동기화 자체를 실패로 처리하�
 - 2d: `evidence/A2-2d-pods.txt` · `A2-2d-argo.txt` · `A2-2d-hpa.txt` · `A2-2d-job.txt`, smoke 로그 `A2-2d-smoke.log` · `A2-2d-smoke-after.log`, Discord `evidence/A2-2d-discord-1.png` · `A2-2d-discord-2.png` · `A2-2d-discord-3.png`
 - ArgoCD 컨트롤러 로그(2c·2d 구간, jjhg만): `evidence/A2-argocd-controller-jjhg.log`, 동기화·재시도 줄만 뽑은 것 `evidence/A2-argocd-ops.txt` (시각은 UTC)
 
+## 4. 매니페스트 검사
+
+### 왜 필요한가
+
+매니페스트는 클러스터가 어떤 상태여야 하는지 적어 둔 YAML 파일(`k8s/`, `argocd/`)이다. 이 프로젝트에서 배포는 매니페스트를 고쳐 커밋하는 일이고, ArgoCD가 그것을 클러스터에 적용한다. A1에서 `affinity:` 키를 빠뜨린 `app.yaml`을 커밋해 ArgoCD 동기화가 실패했다. 그 뒤로는 push 전에 cp1에서 `kubectl apply --dry-run=server`를 손으로 돌리는 습관에 기대고 있었다.
+
+틀린 매니페스트는 두 종류다.
+- **형식 오류**(들여쓰기, 키 누락, 필드 오타): 쿠버네티스가 읽지 못해 아무것도 적용되지 않는다. 기존 버전이 그대로 돈다
+- **내용 오류**(없는 이미지 태그 등): 적용은 된다. RolloutStuck(M6-1b)과 smoke 검사(§3)가 맡는다
+
+이 단계는 형식 오류를 맡는다.
+
+### 구성
+
+`scripts/check-manifests.sh` 하나를 push 전 로컬과 CI(`manifest-check` 워크플로)가 같이 쓴다.
+
+| 검사 | 도구 | 잡는 것 |
+|---|---|---|
+| 스키마 | kubeconform v0.8.0 `-strict` | YAML 문법, 필수 필드, **스키마에 없는 필드(오타)**, 값의 타입. 쿠버네티스 기본 리소스는 클러스터와 같은 1.37 스키마 |
+| CRD 스키마 | 같은 도구 + datreeio CRDs-catalog | Gateway API, Prometheus Operator, MetalLB, ArgoCD 리소스 |
+| 알림 식 | promtool 3.17.0 `check rules` | PrometheusRule 안의 PromQL 문법 |
+
+- 대상은 20개 파일, 리소스 32개다. Helm 값 파일 2개(`*-values.yaml`)는 매니페스트가 아니라 뺐다
+- 스키마를 못 찾은 리소스도 실패로 본다(`-ignore-missing-schemas`를 쓰지 않음). 검사 없이 통과하는 일을 막기 위해서다
+- CI는 도구를 버전 고정으로 받고, 릴리스의 체크섬 파일과 비교한 뒤 설치한다
+- CI는 클러스터에 접속하지 않는다. 클러스터 기준 검사(`--dry-run=server`)를 대신하지 않고, 클러스터 없이 할 수 있는 범위만 본다
+- 워크플로는 모든 브랜치에서 돈다. 봇의 태그 커밋은 `GITHUB_TOKEN`으로 push되므로 이 워크플로를 실행시키지 않는다
+
+### 막을 것인가, 알릴 것인가
+
+`release`에 바로 push하고 ArgoCD가 그 브랜치를 본다. 그래서 push 뒤에 도는 CI 검사는 배포를 막지 못한다. CI와 ArgoCD가 같은 커밋을 동시에 받는다. 두 방법을 비교했다.
+
+| | A. 로컬 검사 + CI 알림 (선택) | B. PR + 필수 상태 검사 + 브랜치 보호 |
+|---|---|---|
+| 막는 것 | push 전 로컬 실행 | CI가 실제로 병합을 막음 |
+| 비용 | 작업 방식 그대로 | 매니페스트 변경마다 PR. 봇의 직접 push는 예외 처리 필요 |
+| 빠뜨렸을 때 | CI 실패 메일 | 해당 없음 |
+
+A를 골랐다. 형식 오류는 ArgoCD가 아무것도 적용하지 못하는 실패라서 피해가 "새 배포가 안 됨"에 그친다. 이 위험에 비해 PR 흐름의 비용이 크다고 봤다. 다만 그 상태를 알려 주는 클러스터 쪽 알림은 없다. 그래서 CI 실패 메일이 빠뜨렸을 때의 유일한 신호다.
+
+### 확인 (2026-12-14, 테스트 브랜치)
+
+테스트 브랜치(`test/manifest-check`)에 일부러 틀린 매니페스트를 하나씩 올렸다. ArgoCD는 `release`만 보므로 클러스터에는 영향이 없다.
+
+| 경우 | 바꾼 것 | 로컬 | CI | 오류 |
+|---|---|---|---|---|
+| 정상 | 없음 | 통과 (32개 Valid) | 통과 (11초) | |
+| 1. A1 재현 | `affinity:` 줄 삭제 | **실패** | **실패** | `yaml: line 30: mapping values are not allowed in this context` |
+| 2. 필드 오타 | `progressDeadlineSeconds` → `progressDeadlineSecond` | **실패** | **실패** | `at '/spec': additional properties 'progressDeadlineSecond' not allowed` |
+| 3. 알림 식 오류 | ErrorSpike 식에 `>` 하나 더 | 통과 | **실패** | `"JjhgApiErrorSpike": could not parse expression: 1:27: parse error: unexpected <op:>>` |
+
+- 세 건 모두 GitHub 실패 메일이 왔다
+- **경우 2는 YAML 문법상 문제가 없다.** `-strict`가 없으면 통과했을 경우다. 클러스터 쪽에서 모르는 필드를 거부할지, 경고만 하고 무시할지는 적용 방식(검증 수준)에 따라 다르고 확인하지 않았다. 무시된다면 `progressDeadlineSeconds`는 기본값(600초)이 된다
+- **경우 3은 로컬에서 통과했다.** kubeconform에게 식은 문자열일 뿐이고, 노트북에는 promtool을 설치하지 않았다. 알림 식 오류는 지금 CI에서만 잡힌다
+
+근거: 로컬 출력 `evidence/A2-4-local.txt`, CI 화면 `evidence/A2-4-ci-pass.png` · `A2-4-ci-runs.png` · `A2-4-ci-case1.png` · `A2-4-ci-case2.png` · `A2-4-ci-case3.png`, 실패 메일 `evidence/A2-4-mail.png`
+
 ## 실제로 겪은 일 — 이미지 pull이 멈춘 배포 (2026-12-10~11)
 
 계획한 실험이 아니라 테스트 게이트 첫 배포(`sha-be666bd`) 때 생긴 일이다.
@@ -286,7 +346,7 @@ PostSync 훅이 실패하면 ArgoCD는 동기화 자체를 실패로 처리하�
 
 실험을 마치고 장애 코드를 되돌린 커밋(`42c34be`)의 이미지 빌드가 실패했다. Maven Central이 의존성 jar 다운로드에 `429 Too Many Requests`로 응답했다. 코드 문제가 아니라 GitHub의 "Re-run failed jobs"로 다시 돌리자 통과했다(봇 태그 커밋 `sha-42c34be`, smoke 4/4).
 
-테스트 잡은 `setup-gradle`의 의존성 캐시를 써서 저장소를 거의 부르지 않는다. 이미지 빌드는 Dockerfile 안에서 `./gradlew build`를 다시 돌려 캐시를 못 쓴다. 매번 의존성 전체를 새로 받는다. 같은 코드를 두 번 빌드하고, 외부 저장소 상태에 배포가 흔들리는 구조다. GitHub 러너는 IP를 여럿이 나눠 써서 한도에 걸리기 쉬운 것으로 보인다. 이 부분은 추정이다.
+테스트 잡은 `setup-gradle`의 의존성 캐시를 써서 저장소를 거의 부르지 않는다. 이미지 빌드는 Docker 빌드 캐시(`cache-from/to: type=gha`)를 쓰고, Dockerfile도 `./gradlew dependencies` 단계를 소스 복사 앞에 분리해 두었다. 그런데도 실패는 그 뒤 `./gradlew build` 단계에서 **jar를 내려받다가** 났다. `dependencies` 작업은 의존성 목록(POM)만 확인하고 jar는 받지 않는 것으로 보인다. 그래서 소스가 바뀔 때마다 build 단계가 jar를 새로 받는다. 이 원인은 로그로 본 추정이며 확인하지 않았다. 결과적으로 같은 코드를 두 번 빌드하고, 외부 저장소 상태에 배포가 흔들리는 구조다. GitHub 러너는 IP를 여럿이 나눠 써서 한도에 걸리기 쉬운 것으로 보인다. 이 부분도 추정이다.
 
 ## 알게 된 것
 
@@ -298,12 +358,12 @@ PostSync 훅이 실패하면 ArgoCD는 동기화 자체를 실패로 처리하�
 6. **배포 후 검사의 가치는 "더 빠르다"보다 "요청이 없어도 잡는다"에 있다.** 부하가 있을 때 smoke는 오류율 알림보다 1분 30초 빨랐지만, 그 차이는 롤링 속도에 달렸다. 요청이 없을 때는 오류율 알림이 아예 기준에 닿지 못했고 smoke만 잡았다
 7. **설정에 없는 동작이 결과를 바꿀 수 있다.** 매니페스트에 없는 재시도 5회가 smoke를 6번 돌렸고, 그 요청이 오류율 알림까지 울렸다. 동작은 설정 파일이 아니라 로그로 확인했다
 8. **검사 요청도 지표에 섞인다.** 트래픽이 적은 서비스에서는 smoke의 요청이 오류율 지표를 좌우할 수 있다
+9. **검사는 어디에 두느냐가 무엇을 막느냐를 정한다.** 같은 매니페스트 검사도 push 뒤 CI에 두면 알림이고, push 전에 두면 차단이다. 배포 경로(브랜치를 ArgoCD가 바로 보는 구조)를 보고 위치를 정했다
 
 ## 남은 과제
 
 | 과제 | 내용 |
 |---|---|
-| 매니페스트 검사 | YAML 문법·스키마 검사(A1에서 affinity 키 누락으로 동기화 실패한 사례, A2 ④) |
 | Spring Boot 4 이전 | Spring Framework 6.2 CVE의 근본 해결. 예외 기한 2027-02-28 |
 | 나머지 액션 SHA 고정 | checkout·setup-java·build-push 등은 아직 태그 참조 (B2) |
 | 테스트만 바뀌어도 배포 | 워크플로 경로가 `src/**`라 테스트 변경도 이미지 재빌드·파드 교체를 일으킨다 |
@@ -313,7 +373,9 @@ PostSync 훅이 실패하면 ArgoCD는 동기화 자체를 실패로 처리하�
 | CI 실패 알림 | 지금은 GitHub 메일뿐. 필요하면 워크플로 실패 시 Discord 알림 |
 | ArgoCD 재시도 명시 | Application에 `retry`를 직접 적어 동작을 매니페스트에 드러낸다. smoke 실패는 다시 돌려도 결과가 같으므로 횟수를 줄일지도 검토. 기본 재시도 5회의 출처(버전 기본값 여부) 확인 |
 | smoke와 기본 Job 알림 중복 | `JjhgApiSmokeFailed`와 `KubeJobFailed`가 같은 실패를 본다. 억제 규칙을 둘지 검토 |
-| 이미지 빌드의 의존성 다운로드 | 러너에서 jar를 만들고(테스트 잡 캐시 활용) Dockerfile은 복사만 하거나, Docker 빌드 캐시를 쓴다. Maven Central 429 재발 방지·중복 빌드 제거 |
+| 이미지 빌드의 의존성 다운로드 | 러너에서 jar를 만들고(테스트 잡 캐시 활용) Dockerfile은 복사만 하거나, Dockerfile의 의존성 단계가 jar까지 받게 바꾼다(Docker 빌드 캐시는 이미 사용 중). Maven Central 429 재발 방지·중복 빌드 제거 |
+| 알림 식 로컬 검사 | 노트북에 promtool이 없어 알림 식 오류는 CI에서만 잡힌다. cp1에서 돌리거나 노트북에 설치 |
+| 형식 오류 배포 실패 알림 | 매니페스트를 ArgoCD가 읽지 못하는 상태를 알리는 클러스터 알림이 없다. 지금은 CI 메일뿐 |
 | w2 이미지 pull 지연 | 12-10·12-14 두 번 모두 w2에서 pull이 멈추거나 5분 넘게 걸렸다. 원인 미확인 |
 
 ## 면접 포인트
@@ -327,3 +389,5 @@ PostSync 훅이 실패하면 ArgoCD는 동기화 자체를 실패로 처리하�
 - 부하 있을 때 smoke 1분 37초 대 오류율 알림 3분 07초, 부하 없을 때는 smoke만 잡음. 왜 "항상 빠르다"고 말하지 않는가
 - 2d에서 오류율 알림이 울린 이유를 smoke 자신의 요청으로 설명한 과정(요청량 조건 0.05 req/s, 26.09%와 25%)
 - smoke가 6번 돈 원인을 컨트롤러 로그에서 찾은 과정, 재시도를 다 쓰면 ArgoCD가 Healthy로 돌아가는 문제
+- 매니페스트 검사를 CI에 넣었는데 왜 배포를 막지 못하나, 왜 PR 게이트 대신 로컬 검사 + CI 알림을 골랐나
+- `-strict`가 필요한 이유: 필드 오타는 YAML로는 정상이라 그냥 지나간다
