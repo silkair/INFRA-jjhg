@@ -1,0 +1,55 @@
+# 매니페스트 검사 (A2 ④)
+# k8s/·argocd/ 매니페스트가 바뀌면 스키마와 알림 규칙 식을 검사한다.
+# 모든 브랜치에서 돈다. 테스트 브랜치에 일부러 틀린 매니페스트를 올려 확인할 수 있다(ArgoCD는 release만 본다).
+#
+# 한계: release에 push한 뒤에 돈다. ArgoCD도 같은 커밋을 받기 때문에 배포를 막지는 못한다.
+#       막는 역할은 push 전 로컬 실행(bash scripts/check-manifests.sh)이 맡고, 이 워크플로는 빠뜨렸을 때 알린다(GitHub 실패 메일).
+# 봇의 태그 커밋(k8s/app.yaml)은 GITHUB_TOKEN으로 push되므로 이 워크플로를 실행시키지 않는다.
+name: manifest-check
+
+on:
+  push:
+    paths:
+      - "k8s/**"
+      - "argocd/**"
+      - "scripts/check-manifests.sh"
+      - ".github/workflows/manifest-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read                # 읽기만 한다
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      KUBECONFORM_VERSION: v0.8.0
+      PROMETHEUS_VERSION: 3.17.0
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: kubeconform 설치 (버전 고정, 체크섬 확인)
+        run: |
+          cd "$RUNNER_TEMP"
+          base="https://github.com/yannh/kubeconform/releases/download/${KUBECONFORM_VERSION}"
+          curl -sSfLO "$base/kubeconform-linux-amd64.tar.gz"
+          curl -sSfLO "$base/CHECKSUMS"
+          grep ' kubeconform-linux-amd64.tar.gz$' CHECKSUMS | sha256sum -c -
+          tar -xzf kubeconform-linux-amd64.tar.gz kubeconform
+          sudo install kubeconform /usr/local/bin/
+          kubeconform -v
+
+      - name: promtool 설치 (버전 고정, 체크섬 확인)
+        run: |
+          cd "$RUNNER_TEMP"
+          name="prometheus-${PROMETHEUS_VERSION}.linux-amd64"
+          base="https://github.com/prometheus/prometheus/releases/download/v${PROMETHEUS_VERSION}"
+          curl -sSfLO "$base/${name}.tar.gz"
+          curl -sSfLO "$base/sha256sums.txt"
+          grep " ${name}.tar.gz$" sha256sums.txt | sha256sum -c -
+          tar -xzf "${name}.tar.gz" "${name}/promtool"
+          sudo install "${name}/promtool" /usr/local/bin/
+          promtool --version
+
+      - name: 매니페스트 검사
+        run: bash scripts/check-manifests.sh
