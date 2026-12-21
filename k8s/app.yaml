@@ -76,10 +76,11 @@ spec:
           readinessProbe:
             httpGet: { path: /actuator/health, port: 8080 }
             periodSeconds: 10
-          # 생존 여부: 프로세스가 포트를 열고 있는지만 본다.
-          # DB가 잠깐 죽었다고 앱을 재시작하면 문제만 커지므로 health를 쓰지 않는다
+          # 생존 여부: 앱 자체 상태만 보는 liveness 그룹(DB·Redis 미포함)을 쓴다 (A3-1 측정)
+          # - /actuator/health(DB 포함)를 쓰면 DB 장애 때 재시작 → DB 없이 기동 실패 → CrashLoopBackOff
+          # - tcpSocket은 프로세스가 멈춰도 커널이 연결을 받아 통과한다 → 멈춘 앱이 재시작되지 않음
           livenessProbe:
-            tcpSocket: { port: 8080 }
+            httpGet: { path: /actuator/health/liveness, port: 8080 }
             periodSeconds: 20
           resources:
             requests:
