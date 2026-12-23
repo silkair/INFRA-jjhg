@@ -93,6 +93,21 @@ spec:
           annotations:
             summary: '진짜할게 API 배포 후 smoke 검사 실패 (배포는 됐지만 주요 API가 200이 아님)'
 
+        # 앱 컨테이너 재시작(A3-2). 이유와 상관없이 재시작이 생기면 바로 알린다
+        # - OOMKilled(메모리 limit 초과)는 기존 알림이 하나도 울리지 않았다(10분에 12회 재시작, 실패율 2%로 오류율 기준 미달)
+        # - 힙 부족 종료(ExitOnOutOfMemoryError)·liveness 재시작은 OOMKilled가 아니므로 이유를 가리지 않는다
+        # 직전 종료 이유(reason)를 붙여 알림에서 바로 원인을 구분한다. 기본 규칙 KubePodCrashLooping은 15분 지속 조건이라 늦다
+        - alert: JjhgApiContainerRestarted
+          expr: |
+            (increase(kube_pod_container_status_restarts_total{namespace="jjhg", container="api"}[5m]) > 0)
+            * on (namespace, pod, container) group_left (reason)
+            (kube_pod_container_status_last_terminated_reason{namespace="jjhg", container="api"} == 1)
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: '진짜할게 API 컨테이너 재시작 {{ $labels.pod }} (직전 종료 이유: {{ $labels.reason }})'
+
         # p95 응답 시간 500ms 초과가 5분 지속. 같은 이유로 최소 요청 수 조건을 둔다
         - alert: JjhgApiHighLatency
           expr: jjhg:latency_p95:rate5m > 0.5 and jjhg:requests:rate5m > 0.05
